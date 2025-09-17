@@ -23,9 +23,9 @@ client = gspread.authorize(creds)
 # ================================
 # STREAMLIT APP
 # ================================
-st.title("📊 FMS Data Uploader")
+st.title("📊 Generated SOCPacked Report")
 
-uploaded_zip = st.file_uploader("Upload ZIP file containing Excel files", type="zip")
+uploaded_zip = st.file_uploader("Upload ZIP file containing CSV files", type="zip")
 
 if uploaded_zip is not None:
     dfs = []
@@ -39,7 +39,7 @@ if uploaded_zip is not None:
                     df = df[
                         (df.iloc[:, 10].astype(str) == "Station") &
                         (df.iloc[:, 12].astype(str) == "SOC 5") &
-                        (df.iloc[:, 28].astype(str) == "Pending Receive")
+                        (df.iloc[:, 28].astype(str).isin(["Pending Receive", "Abnormal"]))
                     ]
 
                     # 🔹 Step 2: Drop unwanted columns
